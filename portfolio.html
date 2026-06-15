@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Portfolio — Graphic Designer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0a0a0b;
+    --navy: #0d1421;
+    --graphite: #1c1f2e;
+    --ivory: #f5f0e8;
+    --gold: #c9a84c;
+    --champagne: #e8d5a3;
+    --peach: #d4856a;
+    --lavender: #9b8fb5;
+    --sky: #7aa8c4;
+    --text-light: rgba(245,240,232,0.85);
+    --text-dim: rgba(245,240,232,0.45);
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.1);
+    --card-radius: 28px;
+    --section-radius: 40px;
+  }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    background: var(--black);
+    color: var(--ivory);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.1s; mix-blend-mode: screen; }
+  .cursor-follower { position: fixed; width: 36px; height: 36px; border: 1.5px solid rgba(201,168,76,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all 0.25s ease; }
+  .cursor-follower.hover { transform: translate(-50%,-50%) scale(2.2); border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,11,0); backdrop-filter: blur(0px);
+    transition: all 0.5s ease;
+  }
+  nav.scrolled { background: rgba(10,10,11,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ivory); letter-spacing: 0.08em; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a { color: var(--text-dim); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--ivory); }
+  .nav-cta {
+    padding: 10px 28px; border-radius: 100px;
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: none; transition: all 0.3s; text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(155,143,181,0.06) 0%, transparent 50%),
+                var(--black);
+  }
+  .hero-bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; }
+  .orb1 { width: 600px; height: 600px; background: var(--gold); top: -200px; right: -100px; }
+  .orb2 { width: 400px; height: 400px; background: var(--lavender); bottom: -100px; left: 100px; }
+  .orb3 { width: 300px; height: 300px; background: var(--sky); top: 40%; right: 20%; }
+
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 0 32px; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; opacity: 0; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(56px, 9vw, 110px); font-weight: 900; line-height: 0.92; color: var(--ivory); opacity: 0; letter-spacing: -0.02em; }
+  .hero-name .gold { color: var(--gold); font-style: italic; }
+  .hero-tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 3vw, 28px); font-weight: 300; color: var(--text-dim); margin-top: 28px; opacity: 0; font-style: italic; }
+  .hero-desc { font-size: 14px; color: var(--text-dim); max-width: 480px; margin: 20px auto 0; line-height: 1.8; opacity: 0; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; margin-top: 44px; opacity: 0; flex-wrap: wrap; }
+  .btn-primary { padding: 16px 44px; border-radius: 100px; background: var(--gold); color: var(--black); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; cursor: none; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+  .btn-primary:hover { background: var(--champagne); transform: translateY(-2px); box-shadow: 0 20px 40px rgba(201,168,76,0.3); }
+  .btn-ghost { padding: 16px 44px; border-radius: 100px; background: transparent; border: 1px solid var(--glass-border); color: var(--text-light); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; cursor: none; text-decoration: none; transition: all 0.3s; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* FLOATING PHOTO IN HERO */
+  .hero-photo-wrap { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); opacity: 0; z-index: 2; }
+  .hero-photo-card {
+    width: 280px; border-radius: var(--card-radius);
+    overflow: hidden; border: 1px solid var(--glass-border);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--glass-border);
+    position: relative;
+  }
+  .hero-photo-card img { width: 100%; display: block; filter: grayscale(15%); }
+  .hero-photo-card::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(10,10,11,0.5) 0%, transparent 60%); }
+  .hero-photo-label { position: absolute; bottom: 20px; left: 20px; z-index: 3; }
+  .hero-photo-label h4 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--ivory); }
+  .hero-photo-label p { font-size: 11px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 4px; }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; z-index: 2; }
+  .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollLine 2s ease infinite; }
+  @keyframes scrollLine { 0%,100%{opacity:0;transform:scaleY(0.3) translateY(-10px)} 50%{opacity:1;transform:scaleY(1) translateY(0)} }
+  .scroll-text { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-dim); }
+
+  /* STATS BAR */
+  .stats-bar { background: var(--glass); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); backdrop-filter: blur(20px); padding: 32px 0; overflow: hidden; position: relative; }
+  .stats-track { display: flex; gap: 80px; white-space: nowrap; animation: marquee 20s linear infinite; }
+  .stat-item { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
+  .stat-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* SECTION LAYOUT */
+  section { padding: 120px 0; position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .section-eyebrow { font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(38px, 5vw, 64px); font-weight: 700; line-height: 1.1; color: var(--ivory); }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ABOUT */
+  #about { background: linear-gradient(180deg, var(--black) 0%, var(--navy) 100%); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; margin-top: 64px; }
+  .about-text p { font-size: 16px; line-height: 1.9; color: var(--text-light); margin-bottom: 20px; }
+  .about-text p strong { color: var(--gold); font-weight: 500; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .skill-pill { padding: 8px 20px; border-radius: 100px; border: 1px solid var(--glass-border); font-size: 12px; letter-spacing: 0.1em; color: var(--text-dim); background: var(--glass); transition: all 0.3s; }
+  .skill-pill:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  .about-visual { position: relative; }
+  .about-card {
+    background: var(--glass); backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); border-radius: var(--card-radius);
+    padding: 40px; position: relative; overflow: hidden;
+  }
+  .about-card::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background: radial-gradient(circle, rgba(201,168,76,0.15), transparent); }
+  .exp-item { padding: 20px 0; border-bottom: 1px solid var(--glass-border); }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-year { font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .exp-role { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--ivory); margin-top: 4px; }
+  .exp-company { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+
+  /* PROJECTS */
+  #projects { background: var(--navy); }
+  .projects-intro { max-width: 600px; margin-bottom: 72px; }
+  .projects-intro p { font-size: 16px; color: var(--text-dim); line-height: 1.8; margin-top: 20px; }
+
+  /* Project Tabs */
+  .proj-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 56px; }
+  .proj-tab { padding: 10px 24px; border-radius: 100px; border: 1px solid var(--glass-border); font-size: 12px; letter-spacing: 0.1em; color: var(--text-dim); background: transparent; cursor: none; transition: all 0.3s; }
+  .proj-tab.active, .proj-tab:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+  .proj-section { display: none; }
+  .proj-section.active { display: block; }
+
+  /* GRID LAYOUTS */
+  .grid-masonry { columns: 3; gap: 20px; column-gap: 20px; }
+  .grid-masonry .card { break-inside: avoid; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* PROJECT CARD */
+  .proj-card {
+    border-radius: var(--card-radius); overflow: hidden;
+    position: relative; cursor: none;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    background: var(--graphite);
+    border: 1px solid var(--glass-border);
+  }
+  .proj-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+  .proj-card img { width: 100%; display: block; transition: transform 0.6s cubic-bezier(0.23,1,0.32,1); }
+  .proj-card:hover img { transform: scale(1.04); }
+  .proj-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,11,0.95) 0%, rgba(10,10,11,0.2) 50%, transparent 100%);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
+  }
+  .proj-card:hover .proj-card-overlay { opacity: 1; }
+  .proj-card-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .proj-card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--ivory); margin-top: 6px; }
+  .proj-card-tag { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 100px; background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.3); font-size: 10px; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* FEATURED / HERO CARD */
+  .featured-card { border-radius: var(--section-radius); overflow: hidden; position: relative; }
+  .featured-card img { width: 100%; display: block; max-height: 520px; object-fit: cover; }
+  .featured-card-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 48px; background: linear-gradient(to top, rgba(10,10,11,0.95) 0%, transparent 100%);
+  }
+  .featured-card-info .label { font-size: 11px; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; }
+  .featured-card-info h3 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--ivory); margin-top: 8px; }
+  .featured-card-info p { font-size: 14px; color: var(--text-dim); margin-top: 10px; line-height: 1.7; max-width: 500px; }
+
+  /* BRANDING / MOCKUP SPREAD */
+  .mockup-spread { border-radius: var(--section-radius); overflow: hidden; }
+  .mockup-spread img { width: 100%; display: block; border-radius: var(--section-radius); }
+
+  /* VIDEO EDITING */
+  .video-section { position: relative; }
+  .video-placeholder {
+    border-radius: var(--card-radius); overflow: hidden;
+    background: var(--graphite); border: 1px solid var(--glass-border);
+    aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+    position: relative; cursor: none;
+  }
+  .video-placeholder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+  .play-btn { width: 80px; height: 80px; border-radius: 50%; background: rgba(201,168,76,0.2); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; z-index: 1; transition: all 0.3s; }
+  .play-btn:hover { background: var(--gold); transform: scale(1.1); }
+  .play-btn svg { fill: var(--gold); margin-left: 4px; }
+  .play-btn:hover svg { fill: var(--black); }
+  .video-info { margin-top: 20px; }
+  .video-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--ivory); }
+  .video-info p { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
+
+  /* SERVICES */
+  #services { background: var(--black); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+  .service-card {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius); padding: 40px;
+    transition: all 0.4s cubic-bezier(0.23,1,0.32,1); cursor: none;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%); opacity:0; transition:opacity 0.4s; }
+  .service-card:hover::before { opacity: 1; }
+  .service-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.3); box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+  .service-icon { width: 52px; height: 52px; border-radius: 16px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 24px; }
+  .service-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--ivory); margin-bottom: 12px; }
+  .service-card p { font-size: 14px; color: var(--text-dim); line-height: 1.8; }
+
+  /* CONTACT */
+  #contact { background: linear-gradient(180deg, var(--navy) 0%, var(--black) 100%); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; margin-top: 64px; }
+  .contact-info p { font-size: 16px; color: var(--text-dim); line-height: 1.9; margin-bottom: 40px; }
+  .contact-item { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .contact-icon { width: 44px; height: 44px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .contact-item-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); }
+  .contact-item-value { font-size: 15px; color: var(--ivory); margin-top: 2px; }
+  .contact-form { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--section-radius); padding: 48px; backdrop-filter: blur(20px); }
+  .form-group { margin-bottom: 24px; }
+  .form-group label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); display: block; margin-bottom: 10px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border);
+    border-radius: 16px; padding: 16px 20px; color: var(--ivory); font-size: 14px;
+    font-family: 'Inter', sans-serif; transition: border-color 0.3s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--navy); }
+
+  /* FOOTER */
+  footer { background: var(--black); padding: 48px 0; border-top: 1px solid var(--glass-border); }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--text-dim); }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 12px; color: var(--text-dim); letter-spacing: 0.08em; }
+  .footer-social { display: flex; gap: 16px; }
+  .footer-social a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; color: var(--text-dim); text-decoration: none; font-size: 14px; transition: all 0.3s; }
+  .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* DIVIDER */
+  .section-divider { height: 1px; background: linear-gradient(to right, transparent, var(--glass-border), transparent); margin: 0 auto; }
+
+  /* OVERFLOW CAROUSEL */
+  .carousel-wrap { overflow: hidden; position: relative; }
+  .carousel-track { display: flex; gap: 20px; transition: transform 0.6s cubic-bezier(0.23,1,0.32,1); }
+  .carousel-track .proj-card { flex: 0 0 340px; }
+  .carousel-nav { display: flex; gap: 12px; margin-top: 32px; }
+  .car-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); display: flex; align-items: center; justify-content: center; cursor: none; transition: all 0.3s; color: var(--text-dim); font-size: 18px; }
+  .car-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+
+  /* REVEAL ANIMATION */
+  .reveal { opacity: 0; transform: translateY(40px); }
+
+  /* SUBSECTION TITLE */
+  .subsection-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; color: var(--ivory); margin-bottom: 32px; display: flex; align-items: center; gap: 16px; }
+  .subsection-title::after { content:''; flex: 1; height: 1px; background: var(--glass-border); }
+  .subsection-title span { color: var(--gold); }
+
+  /* GLASS ACCENT BANNER */
+  .accent-banner { background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(155,143,181,0.08)); border: 1px solid rgba(201,168,76,0.2); border-radius: 24px; padding: 32px 40px; margin-bottom: 48px; display: flex; align-items: center; gap: 20px; }
+  .accent-banner p { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--text-light); line-height: 1.5; }
+  .accent-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-photo-wrap { display: none; }
+    .grid-masonry { columns: 2; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .hero-content { max-width: 100%; }
+    section { padding: 80px 0; }
+  }
+  @media (max-width: 600px) {
+    .grid-masonry { columns: 1; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr; }
+    .proj-tabs { gap: 6px; }
+    .proj-tab { padding: 8px 16px; font-size: 11px; }
+    .carousel-track .proj-card { flex: 0 0 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">K<span>.</span>Arvindan</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-orb orb1"></div>
+  <div class="hero-bg-orb orb2"></div>
+  <div class="hero-bg-orb orb3"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Graphic Designer · Branding · Digital Content Creator</p>
+    <h1 class="hero-name">
+      Arvindan<br><span class="gold">Creative</span><br>Designer
+    </h1>
+    <p class="hero-tagline">Branding, Visual Design & Digital Creativity</p>
+    <p class="hero-desc">Creative Graphic Designer currently pursuing B.E. in Computer Science & Engineering (2026). Skilled in branding, visual design, social media creatives, logo design, print design, and video editing using Photoshop, Illustrator, InDesign, Lightroom, Premiere Pro, and AI-powered creative workflows.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Let's Collaborate</a>
+    </div>
+  </div>
+
+  <!-- Designer Photo Card -->
+  <div class="hero-photo-wrap" id="heroPhoto">
+    <div class="hero-photo-card">
+      <!-- Placeholder silhouette representing designer -->
+      <div style="width:280px;height:380px;background:linear-gradient(160deg,#1c2340,#0a0a0b);display:flex;align-items:center;justify-content:center;">
+        <svg width="100" height="120" viewBox="0 0 100 120" fill="none">
+          <!-- <circle cx="50" cy="36" r="24" fill="rgba(201,168,76,0.3)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <path d="M10 110 Q10 72 50 72 Q90 72 90 110" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+          <circle cx="50" cy="36" r="14" fill="rgba(201,168,76,0.4)"/> -->
+          <img style="scale:(2);" src="ChatGPT Image Jun 5, 2026, 09_00_08 AM.png" alt="PHOTO">
+        </svg>
+      </div>
+      <div class="hero-photo-label">
+        <h4>Arvindan K</h4>
+        <p>Graphic Designer</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" id="scrollIndicator">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-track" id="statsTrack">
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">2026</div><div class="stat-label">B.E. Graduation</div></div></div>
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">1</div><div class="stat-label">Internship Completed</div></div></div>
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">7+</div><div class="stat-label">Design Tools</div></div></div>
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">4</div><div class="stat-label">Languages Known</div></div></div>
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">6+</div><div class="stat-label">Design Areas</div></div></div>
+    <!-- duplicated for infinite -->
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">2026</div><div class="stat-label">B.E. Graduation</div></div></div>
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">1</div><div class="stat-label">Internship Completed</div></div></div>
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">7+</div><div class="stat-label">Design Tools</div></div></div>
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">4</div><div class="stat-label">Languages Known</div></div></div>
+    <div class="stat-item"><div class="stat-dot"></div><div><div class="stat-num">6+</div><div class="stat-label">Design Areas</div></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-eyebrow reveal">About Me</p>
+    <h2 class="section-title reveal">Designing with <em>purpose</em><br>and passion</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+          <p>I'm a Creative Graphic Designer currently pursuing B.E. in Computer Science & Engineering (2026). My work focuses on branding, visual design, social media creatives, print design, and digital content creation.</p>
+          <p>I use Adobe Photoshop, Illustrator, InDesign, Lightroom, Premiere Pro, and AI-assisted creative workflows to develop designs that are visually engaging and aligned with business goals.</p>
+          <p>Through internship experience and personal design projects, I have worked on promotional posters, banners, logo designs, social media creatives, real-estate hoardings, image retouching, and short-form video content.</p>
+        <div class="skills-grid">
+          <span class="skill-pill">Adobe Photoshop</span>
+          <span class="skill-pill">Adobe Illustrator</span>
+          <span class="skill-pill">Adobe InDesign</span>
+          <span class="skill-pill">Adobe Lightroom</span>
+          <span class="skill-pill">Adobe Premiere Pro</span>
+          <span class="skill-pill">Figma (Basic)</span>
+          <span class="skill-pill">AI Tools</span>
+          <span class="skill-pill">Prompt Engineering</span>
+          <span class="skill-pill">Typography</span>
+          <span class="skill-pill">Color Theory</span>
+          <span class="skill-pill">Layout Design</span>
+          <span class="skill-pill">Branding</span>
+          <span class="skill-pill">Logo Design</span>
+          <span class="skill-pill">Video Editing</span>
+          <span class="skill-pill">Photo Retouching</span>
+          <span class="skill-pill">Visual Composition</span>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-card">
+            <div class="section-eyebrow" style="margin-bottom:28px;">Journey & Experience</div>
+            <div class="exp-item">
+              <div class="exp-year">Feb 2026 – Mar 2026</div>
+              <div class="exp-role">Graphic Designer Intern</div>
+              <div class="exp-company">Black Coffee Brands · Chennai, Tamil Nadu</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-year">Internship Experience</div>
+              <div class="exp-role">Designed promotional posters, banners and social media creatives for live brand campaigns.</div>
+              <div class="exp-company">Created Photoshop and Illustrator assets aligned with brand guidelines.<br>Produced real-estate hoardings, apparel advertisements, Instagram posts and logo designs.<br>Edited promotional videos and Instagram reels using Adobe Premiere Pro.<br>Used ChatGPT and Claude to accelerate ideation and concept development.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-year">2022 – 2026</div>
+              <div class="exp-role">B.E. Computer Science & Engineering</div>
+              <div class="exp-company">Latha Mathavan Engineering College</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-year">School Education</div>
+              <div class="exp-role">Higher Secondary (CBSE)</div>
+              <div class="exp-company">Kamaraj English Medium School</div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" style="max-width:900px;"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="projects-intro">
+      <p class="section-eyebrow reveal">Portfolio</p>
+      <h2 class="section-title reveal">Selected <em>works</em></h2>
+      <p class="reveal">A curated showcase of brand identities, digital creatives, visual campaigns, and more — each project a unique story told through design.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="proj-tabs reveal">
+      <button class="proj-tab active" data-tab="all">All Work</button>
+      <button class="proj-tab" data-tab="social">Social Media</button>
+      <button class="proj-tab" data-tab="logos">Logo & Brand</button>
+      <button class="proj-tab" data-tab="mockups">Mockups</button>
+      <button class="proj-tab" data-tab="manipulation">Photo Art</button>
+      <button class="proj-tab" data-tab="video">Video Editing</button>
+    </div>
+
+    <!-- ALL WORK -->
+    <div class="proj-section active" id="tab-all">
+
+      <!-- FEATURED -->
+      <div class="subsection-title reveal"><span>Featured</span> Brand Identity</div>
+      <div class="featured-card reveal" style="margin-bottom:20px;">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='520' viewBox='0 0 1200 520'%3E%3Crect fill='%230d1421' width='1200' height='520'/%3E%3Ctext x='600' y='260' text-anchor='middle' fill='rgba(201,168,76,0.3)' font-size='20' font-family='serif'%3ESunrise Shipping — Full Brand Identity%3C/text%3E%3C/svg%3E" alt="Sunrise Shipping Brand" style="display:none;">
+        <div style="background:linear-gradient(135deg,#0d1421,#1c1f2e,#0a0a0b);border-radius:var(--section-radius);padding:60px;display:flex;align-items:center;gap:60px;overflow:hidden;position:relative;">
+          <div style="position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.1),transparent);pointer-events:none;"></div>
+          <div style="flex:1">
+            <div class="section-eyebrow">Complete Brand Identity</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:48px;color:var(--ivory);margin:16px 0;line-height:1.1;">Sunrise<br><em style="font-style:italic;color:var(--gold)">Shipping</em></h3>
+            <p style="color:var(--text-dim);font-size:15px;line-height:1.8;max-width:400px;">A complete brand identity system including logo design, stationery suite, business cards, invoice templates, office signage, vehicle branding, and employee ID cards.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;">
+              <span class="proj-card-tag">Logo Design</span>
+              <span class="proj-card-tag">Stationery</span>
+              <span class="proj-card-tag">Brand System</span>
+              <span class="proj-card-tag">Vehicle Branding</span>
+            </div>
+          </div>
+          <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:rgba(0,0,0,0.06);border-radius:20px;position:relative;overflow:hidden;height:160px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.51 PM.jpeg" alt="Logo System" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(2);transform-origin:center;">
+              <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);"></div>
+              <div style="position:relative;z-index:2;display:flex;align-items:flex-end;height:100%;padding:16px;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ivory);font-weight:600;">Fleet Branding</div>
+              </div>
+            </div>
+            <div style="background:rgba(0,0,0,0.06);border-radius:20px;position:relative;overflow:hidden;height:160px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.49 PM (1).jpeg" alt="Stationery" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.5);transform-origin:center;">
+              <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);"></div>
+              <div style="position:relative;z-index:2;display:flex;align-items:flex-end;height:100%;padding:16px;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ivory);font-weight:600;">Stationery</div>
+              </div>
+            </div>
+            <div style="background:rgba(0,0,0,0.06);border-radius:20px;position:relative;overflow:hidden;height:160px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.50 PM.jpeg" alt="Fleet Branding" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.5);transform-origin:center;">
+              <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);"></div>
+              <div style="position:relative;z-index:2;display:flex;align-items:flex-end;height:100%;padding:16px;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ivory);font-weight:600;">Logo System</div>
+              </div>
+            </div>
+            <div style="background:rgba(0,0,0,0.06);border-radius:20px;position:relative;overflow:hidden;height:160px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.51 PM (1).jpeg" alt="Signage" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(2);transform-origin:center;">
+              <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);"></div>
+              <div style="position:relative;z-index:2;display:flex;align-items:flex-end;height:100%;padding:16px;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ivory);font-weight:600;">Signature</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL MEDIA CAROUSEL -->
+      <div style="margin-top:60px;">
+        <div class="subsection-title reveal"><span>Social Media</span> Posts</div>
+        <div class="carousel-wrap reveal">
+          <div class="carousel-track" id="socialCarousel">
+            <div class="proj-card" style="flex:0 0 300px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.49 PM.jpeg" alt="Nexa AI — Tech Campaign" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+              <div class="proj-card-overlay"><div class="proj-card-label">Social Media Post</div><div class="proj-card-title">Nexa AI — Tech Campaign</div></div>
+            </div>
+            <div class="proj-card" style="flex:0 0 300px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.52 PM.jpeg" alt="Coffee Brand Campaign" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+              <div class="proj-card-overlay"><div class="proj-card-label">Social Media Post</div><div class="proj-card-title">Coffee Brand Campaign</div></div>
+            </div>
+            <div class="proj-card" style="flex:0 0 300px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.53 PM (2).jpeg" alt="Pizza Restaurant Ad" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+              <div class="proj-card-overlay"><div class="proj-card-label">Social Media Post</div><div class="proj-card-title">Pizza Restaurant Ad</div></div>
+            </div>
+            <div class="proj-card" style="flex:0 0 300px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.56 PM (1).jpeg" alt="Eid Al-Fitr Greetings" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+              <div class="proj-card-overlay"><div class="proj-card-label">Social Media Post</div><div class="proj-card-title">Eid Al-Fitr Greetings</div></div>
+            </div>
+            <div class="proj-card" style="flex:0 0 300px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.56 PM.jpeg" alt="International Women's Day" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+              <div class="proj-card-overlay"><div class="proj-card-label">Social Media Post</div><div class="proj-card-title">International Women's Day</div></div>
+            </div>
+            <div class="proj-card" style="flex:0 0 300px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.57 PM (1).jpeg" alt="Glitch Portrait Effect" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+              <div class="proj-card-overlay"><div class="proj-card-label">Photo Manipulation</div><div class="proj-card-title">Glitch Portrait Effect</div><span class="proj-card-tag">Photo Art</span></div>
+            </div>
+            <div class="proj-card" style="flex:0 0 300px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.54.00 PM.jpeg" alt="Valarmathi — Saree Editorial" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+              <div class="proj-card-overlay"><div class="proj-card-label">Photo Manipulation</div><div class="proj-card-title">Valarmathi — Saree Editorial</div><span class="proj-card-tag">Fashion & Lifestyle</span></div>
+            </div>
+            <div class="proj-card" style="flex:0 0 300px;">
+              <img src="WhatsApp Image 2026-06-15 at 12.53.53 PM (1).jpeg" alt="Nike — Limited Edition Ad" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+              <div class="proj-card-overlay"><div class="proj-card-label">Product Ad</div><div class="proj-card-title">Nike — Limited Edition Ad</div><span class="proj-card-tag">Photo Composite</span></div>
+            </div>
+          </div>
+          <div class="carousel-nav">
+            <button class="car-btn" onclick="scrollCar('socialCarousel',-340)">←</button>
+            <button class="car-btn" onclick="scrollCar('socialCarousel',340)">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGOS -->
+      <div style="margin-top:60px;">
+        <div class="subsection-title reveal"><span>Logo</span> & Brand Identity</div>
+        <div class="grid-3 reveal">
+          <div class="proj-card" style="flex:0 0 300px;">
+            <img src="WhatsApp Image 2026-06-15 at 12.53.50 PM.jpeg" alt="Sunrise Shipping" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+            <div class="proj-card-overlay"><div class="proj-card-label">Logo Design</div><div class="proj-card-title">Sunrise Shipping</div></div>
+          </div>
+          <div class="proj-card" style="flex:0 0 300px;">
+            <img src="WhatsApp Image 2026-06-15 at 12.53.55 PM.jpeg" alt="APN Construction" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+            <div class="proj-card-overlay"><div class="proj-card-label">Logo Design</div><div class="proj-card-title">APN Construction</div></div>
+          </div>
+          <div class="proj-card" style="flex:0 0 300px;">
+            <img src="WhatsApp Image 2026-06-15 at 12.53.54 PM.jpeg" alt="Franchise Analytics" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+            <div class="proj-card-overlay"><div class="proj-card-label">Logo & App Icon</div><div class="proj-card-title">Franchise Analytics</div></div>
+          </div>
+        </div>
+      </div>
+
+      
+
+    </div><!-- /tab-all -->
+
+    <!-- SOCIAL MEDIA TAB -->
+    <div class="proj-section" id="tab-social">
+      <div class="accent-banner reveal">
+        <div class="accent-dot"></div>
+        <p>Eye-catching social media designs crafted to stop the scroll — from product ads to festive greetings and brand campaigns.</p>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.49 PM.jpeg" alt="Nexa AI Campaign" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Tech Brand</div><div class="proj-card-title">Nexa AI Campaign</div></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.52 PM.jpeg" alt="Coffee Brand Ad" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Food & Beverage</div><div class="proj-card-title">Coffee Brand Ad</div></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.53 PM (2).jpeg" alt="Pizza Campaign" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Restaurant</div><div class="proj-card-title">Pizza Campaign</div></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.56 PM (1).jpeg" alt="Eid Al-Fitr Greetings" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Festival Post</div><div class="proj-card-title">Eid Al-Fitr Greetings</div></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.56 PM.jpeg" alt="Women's Day Post" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Awareness Campaign</div><div class="proj-card-title">Women's Day Post</div></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.54 PM.jpeg" alt="Franchise Analytics Platform" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">App Promotion</div><div class="proj-card-title">Franchise Analytics Platform</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGOS TAB -->
+    <div class="proj-section" id="tab-logos">
+      <div class="accent-banner reveal">
+        <div class="accent-dot"></div>
+        <p>From concept to completion — logo designs and brand identities that communicate trust, professionalism, and lasting character.</p>
+      </div>
+      <div class="grid-3 reveal" style="margin-bottom:40px;">
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.50 PM.jpeg" alt="Sunrise Shipping Logo" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Maritime Industry</div><div class="proj-card-title">Sunrise Shipping Logo</div><span class="proj-card-tag">Primary Mark</span></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.55 PM.jpeg" alt="APN Construction" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Construction</div><div class="proj-card-title">APN Construction</div><span class="proj-card-tag">Monogram Logo</span></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.54 PM.jpeg" alt="Franchise Analytics" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">SaaS / Tech</div><div class="proj-card-title">Franchise Analytics</div><span class="proj-card-tag">App Icon</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOCKUPS TAB -->
+    <div class="proj-section" id="tab-mockups">
+      <div class="accent-banner reveal">
+        <div class="accent-dot"></div>
+        <p>Complete brand stationery and mockup presentations — bringing designs to life in real-world contexts.</p>
+      </div>
+      <!-- <div style="border-radius:var(--section-radius);overflow:hidden;margin-bottom:40px;" class="reveal">
+        <div style="background:linear-gradient(135deg,#0d1421,#1c2a3a);padding:60px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;border-radius:var(--section-radius);">
+          <div style="background:rgba(255,255,255,0.05);border-radius:20px;padding:28px;border:1px solid rgba(255,255,255,0.1);">
+            <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">1. Letterhead</div>
+            <div style="width:100%;height:120px;background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#333;font-size:10px;font-family:'Georgia',serif;letter-spacing:0.15em;">SUNRISE SHIPPING</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:20px;padding:28px;border:1px solid rgba(255,255,255,0.1);">
+            <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">2. Invoice</div>
+            <div style="width:100%;height:120px;background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#333;font-size:10px;">INVOICE #INV-2024</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:20px;padding:28px;border:1px solid rgba(255,255,255,0.1);">
+            <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">3. Business Card</div>
+            <div style="width:100%;height:120px;background:linear-gradient(135deg,#0d1421,#1c2a4a);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-family:'Georgia',serif;letter-spacing:0.2em;">JAMES ANDERSON</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:20px;padding:28px;border:1px solid rgba(255,255,255,0.1);">
+            <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">4. Envelope</div>
+            <div style="width:100%;height:80px;background:#f0ede8;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#333;font-size:10px;">Envelope Mockup</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:20px;padding:28px;border:1px solid rgba(255,255,255,0.1);">
+            <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">5. Stamp & Seal</div>
+            <div style="width:100%;height:80px;display:flex;align-items:center;justify-content:center;"><div style="width:64px;height:64px;border-radius:50%;border:2px solid rgba(201,168,76,0.5);display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:0.1em;color:var(--gold);text-align:center;">SUNRISE<br>SHIPPING</div></div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:20px;padding:28px;border:1px solid rgba(255,255,255,0.1);">
+            <div style="font-size:10px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">6. ID Card</div>
+            <div style="width:100%;height:80px;background:linear-gradient(135deg,#0d1421,#1c2a4a);border-radius:12px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);font-size:9px;padding:10px;text-align:center;">Operations Manager<br>ID: SS-1001</div>
+          </div>
+        </div>
+      </div> -->
+      <div class="grid-2 reveal">
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.55 PM (2).jpeg" alt="Luxury Meets Lifestyles" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Real Estate</div><div class="proj-card-title">Luxury Meets Lifestyles</div><span class="proj-card-tag">Hoarding Design</span></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.53 PM.jpeg" alt="App Promotion Poster" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Digital Mockup</div><div class="proj-card-title">App Promotion Poster</div><span class="proj-card-tag">Tech Brand</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO MANIPULATION TAB -->
+    <div class="proj-section" id="tab-manipulation">
+      <div class="accent-banner reveal">
+        <div class="accent-dot"></div>
+        <p>Advanced photo compositing, retouching, and creative manipulation — turning raw images into compelling visual narratives.</p>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.57 PM (1).jpeg" alt="Glitch Portrait Effect" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Photo Manipulation</div><div class="proj-card-title">Glitch Portrait Effect</div><span class="proj-card-tag">Photo Art</span></div>
+        </div>
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.54.00 PM.jpeg" alt="Valarmathi — Saree Editorial" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Photo Manipulation</div><div class="proj-card-title">Valarmathi — Saree Editorial</div><span class="proj-card-tag">Fashion & Lifestyle</span></div>
+        </div>
+      </div>
+      <div style="margin-top:24px;" class="reveal">
+        <div class="proj-card" style="flex:0 0 300px;">
+          <img src="WhatsApp Image 2026-06-15 at 12.53.53 PM (1).jpeg" alt="Nike — Limited Edition Ad" style="width:100%;height:100%;min-height:350px;object-fit:cover;display:block;border-radius:var(--card-radius);">
+          <div class="proj-card-overlay"><div class="proj-card-label">Product Ad</div><div class="proj-card-title">Nike — Limited Edition Ad</div><span class="proj-card-tag">Photo Composite</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO EDITING TAB -->
+    <div class="proj-section" id="tab-video">
+      <div class="accent-banner reveal">
+        <div class="accent-dot"></div>
+        <p>Dynamic video edits crafted with precision — cinematic transitions, motion graphics, and storytelling that move audiences.</p>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="video-placeholder" style="border-radius:var(--card-radius);background:linear-gradient(135deg,#0a1a2a,#0d1428,#0a0a0a);border:1px solid var(--glass-border);position:relative;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 4px,rgba(255,255,255,0.01) 4px,rgba(255,255,255,0.01) 5px);pointer-events:none;"></div>
+          <div style="text-align:center;position:relative;z-index:1;">
+            <div class="play-btn" style="margin:0 auto 16px;">
+              <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+            <div style="font-size:12px;color:var(--text-dim);letter-spacing:0.1em;">Social Media Reels</div>
+          </div>
+        </div>
+        <div class="video-placeholder" style="border-radius:var(--card-radius);background:linear-gradient(135deg,#1a0a0a,#2a0a0a);border:1px solid var(--glass-border);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;">
+            <div class="play-btn" style="margin:0 auto 16px;border-color:var(--peach);">
+              <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="#d4856a"/></svg>
+            </div>
+            <div style="font-size:12px;color:var(--text-dim);letter-spacing:0.1em;">Brand Promo Video</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-3 reveal" style="margin-top:20px;">
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:32px;text-align:center;">
+          <div style="font-size:32px;margin-bottom:12px;">🎬</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ivory);margin-bottom:8px;">Reels & Shorts</div>
+          <div style="font-size:13px;color:var(--text-dim);">Instagram & YouTube vertical content</div>
+        </div>
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:32px;text-align:center;">
+          <div style="font-size:32px;margin-bottom:12px;">✂️</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ivory);margin-bottom:8px;">Motion Graphics</div>
+          <div style="font-size:13px;color:var(--text-dim);">Animated titles, transitions, and effects</div>
+        </div>
+        <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:32px;text-align:center;">
+          <div style="font-size:32px;margin-bottom:12px;">🎵</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ivory);margin-bottom:8px;">Sound Sync</div>
+          <div style="font-size:13px;color:var(--text-dim);">Beat-synced cuts and audio enhancement</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-eyebrow reveal">What I Offer</p>
+    <h2 class="section-title reveal">Services built for<br><em>impact</em></h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🎨</div>
+        <h3>Logo Design</h3>
+        <p>Complete brand systems — logo design, color palettes, typography, and brand guidelines that define your visual voice.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Poster Design</h3>
+        <p>Scroll-stopping posters and promotional artwork tailored for print and digital distribution.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🖼️</div>
+        <h3>Banner Design</h3>
+        <p>Large-format banners and hoardings designed for visibility and impact in real-world settings.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📋</div>
+        <h3>Social Media Design</h3>
+        <p>Business cards, letterheads, invoices, envelopes, and full stationery suites with realistic mockup presentations.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🎬</div>
+        <h3>Video Editing</h3>
+        <p>Cinematic video edits, reels, promotional content, and motion graphics that captivate and convert.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <h3>Photo Retouching</h3>
+        <p>Professional retouching and image enhancement for print and digital use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-eyebrow reveal">Get In Touch</p>
+    <h2 class="section-title reveal">Let's create something<br><em>extraordinary</em></h2>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <p>Have a project in mind? Whether it's a brand identity, a social media campaign, or a creative direction — I'd love to hear about it and bring your vision to life.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><div class="contact-item-label">Email</div><div class="contact-item-value">arvindkasirajan@gmail.com</div></div>
+        </div>
+         <div class="contact-item">
+          <div class="contact-icon">P</div>
+          <div><div class="contact-item-label">Phone</div><div class="contact-item-value">+91 70639 88072</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-item-label">Location</div><div class="contact-item-value">Tamil Nadu, India</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div><div class="contact-item-label">Available for</div><div class="contact-item-value">Open to Freelance & Full-time Opportunities</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏱️</div>
+          <div><div class="contact-item-label">Response Time</div><div class="contact-item-value">Within 24 hours</div></div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div style="margin-bottom:32px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ivory);">Start a Conversation</div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:8px;">Tell me about your project and let's make something great.</div>
+        </div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="Your@company.com">
+        </div>
+        <div class="form-group">
+          <label>Project Type</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Brand Identity & Logo</option>
+            <option>Social Media Design</option>
+            <option>Photo Manipulation</option>
+            <option>Stationery & Mockups</option>
+            <option>Video Editing</option>
+            <option>Web Design</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about your project, timeline, and budget..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;border:none;font-family:'Inter',sans-serif;cursor:none;" onclick="this.textContent='Sent! ✓';this.style.background='#4a7a4a'">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div class="footer-logo">A<span>.</span>Design</div>
+      <div class="footer-copy">© 2026 · Arvindan K · Graphic Designer</div>
+      <div class="footer-social">
+        <a href="#" title="Instagram">ig</a>
+        <a href="#" title="Behance">be</a>
+        <a href="#" title="LinkedIn">in</a>
+        <a href="#" title="Dribbble">dr</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px';
+});
+function animateFollower() {
+  followerX += (mouseX - followerX) * 0.12;
+  followerY += (mouseY - followerY) * 0.12;
+  follower.style.left = followerX + 'px'; follower.style.top = followerY + 'px';
+  requestAnimationFrame(animateFollower);
+}
+animateFollower();
+document.querySelectorAll('a, button, .proj-card, .service-card, .car-btn, .proj-tab').forEach(el => {
+  el.addEventListener('mouseenter', () => follower.classList.add('hover'));
+  el.addEventListener('mouseleave', () => follower.classList.remove('hover'));
+});
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// GSAP ANIMATIONS
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+// Hero entrance
+const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+tl.to('.hero-eyebrow', { opacity: 1, y: 0, duration: 0.8, delay: 0.3 })
+  .to('.hero-name', { opacity: 1, y: 0, duration: 1 }, '-=0.4')
+  .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
+  .to('.hero-desc', { opacity: 1, y: 0, duration: 0.7 }, '-=0.4')
+  .to('.hero-btns', { opacity: 1, y: 0, duration: 0.7 }, '-=0.4')
+  .to('#heroPhoto', { opacity: 1, x: 0, duration: 1, ease: 'power2.out' }, '-=0.8')
+  .to('#scrollIndicator', { opacity: 1, duration: 0.5 }, '-=0.3');
+
+// Orbs float
+gsap.to('.orb1', { y: -30, duration: 6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+gsap.to('.orb2', { y: 20, duration: 8, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 2 });
+gsap.to('.orb3', { y: -20, duration: 7, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1 });
+
+// Scroll reveals
+gsap.utils.toArray('.reveal').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, y: 48 },
+    {
+      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+    }
+  );
+});
+
+// TABS
+document.querySelectorAll('.proj-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.proj-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.proj-section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    const target = document.getElementById('tab-' + tab.dataset.tab);
+    if (target) {
+      target.classList.add('active');
+      gsap.fromTo(target, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
+    }
+  });
+});
+
+// CAROUSEL
+function scrollCar(id, amount) {
+  const track = document.getElementById(id);
+  track.scrollLeft += amount;
+}
+// Make carousels scroll with mouse
+document.querySelectorAll('.carousel-track').forEach(track => {
+  track.style.overflowX = 'auto';
+  track.style.scrollBehavior = 'smooth';
+  track.style.scrollbarWidth = 'none';
+  track.style.msOverflowStyle = 'none';
+  let isDown = false, startX, scrollLeftStart;
+  track.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - track.offsetLeft; scrollLeftStart = track.scrollLeft; });
+  track.addEventListener('mouseleave', () => isDown = false);
+  track.addEventListener('mouseup', () => isDown = false);
+  track.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); const x = e.pageX - track.offsetLeft; track.scrollLeft = scrollLeftStart - (x - startX) * 1.5; });
+});
+
+// Smooth nav scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); gsap.to(window, { duration: 1, scrollTo: { y: target, offsetY: 80 }, ease: 'power3.inOut' }); }
+  });
+});
+
+// Hero parallax
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  document.querySelector('.hero-content').style.transform = `translateY(${y * 0.25}px)`;
+  document.querySelector('.hero-content').style.opacity = 1 - y / 600;
+});
+
+// Replace proj-card inner styled blocks with img tags using provided filenames
+document.addEventListener('DOMContentLoaded', () => {
+  const files = [
+    "WhatsApp Image 2026-06-15 at 12.54.02 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.54.03 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.52 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.53 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.53 PM (2).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.53 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.54 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.54 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.55 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.55 PM (2).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.55 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.56 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.56 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.57 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.57 PM (2).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.57 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.58 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.58 PM (2).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.58 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.59 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.59 PM (2).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.53.59 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.54.00 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.54.00 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.54.01 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.54.01 PM.jpeg",
+    "WhatsApp Image 2026-06-15 at 12.54.02 PM (1).jpeg",
+    "WhatsApp Image 2026-06-15 at 12.54.02 PM (2).jpeg"
+  ];
+
+  document.querySelectorAll('.proj-card').forEach((card, i) => {
+    const firstDiv = Array.from(card.children).find(c => c.tagName.toLowerCase() === 'div' && c.getAttribute('style'));
+    if (firstDiv) {
+      const img = document.createElement('img');
+      img.src = files[i] || `project-${i+1}.svg`;
+      const titleEl = card.querySelector('.proj-card-title');
+      img.alt = titleEl ? titleEl.textContent.trim() : `Project ${i+1}`;
+      img.style.width = '100%'; img.style.height = '100%'; img.style.display = 'block'; img.style.objectFit = 'cover';
+      img.style.minHeight = firstDiv.style.minHeight || '280px';
+      card.insertBefore(img, firstDiv);
+      card.removeChild(firstDiv);
+    }
+  });
+});
+</script>
+</body>
+</html>
